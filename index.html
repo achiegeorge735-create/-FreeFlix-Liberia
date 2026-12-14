@@ -3,86 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b12">
-<title>FreeFlix Liberia — Free & Legal Movies</title>
+<title>FreeFlix Liberia</title>
 <style>
-:root{--bg:#090b12;--panel:#151925;--muted:#aab1c2;--red:#e50914;--gold:#ffc857}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#090b12ee;backdrop-filter:blur(12px);border-bottom:1px solid #252a38;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--red)}
-nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:#ddd;text-decoration:none;font-size:14px}
-.search{background:#171c29;border:1px solid #30384b;border-radius:22px;padding:10px 14px;color:white;min-width:190px}
-.hero{padding:60px 6%;min-height:330px;background:linear-gradient(90deg,#080a10 8%,#080a10d9 48%,#080a1055),url('https://images.unsplash.com/photo-1489599849927-2ee91b7f4a4b?auto=format&fit=crop&w=1600&q=80') center/cover;display:flex;align-items:center}
-.hero-content{max-width:650px}.eyebrow{color:var(--gold);font-weight:bold;text-transform:uppercase;letter-spacing:2px;font-size:12px}
-h1{font-size:clamp(36px,6vw,64px);margin:12px 0}.hero p{color:#d4d7df;line-height:1.6;max-width:550px}
-.btn{display:inline-block;background:var(--red);color:white;text-decoration:none;padding:12px 19px;border-radius:6px;font-weight:bold;margin:8px 8px 0 0}
-.btn.secondary{background:#343b4b}.notice{margin:22px 5%;padding:13px 16px;border-left:3px solid var(--gold);background:#171925;color:#d4d8e2;font-size:13px;line-height:1.5}
-main{padding:10px 5% 55px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 15px}.section-head h2{margin:0;font-size:23px}.section-head small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid #242b3a;border-radius:12px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#596176}
-.art{height:125px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#242c42,#111522)}
-.card-body{padding:14px}.card h3{margin:0 0 7px;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.45;min-height:38px}.card a{color:#fff;text-decoration:none;font-size:13px;font-weight:bold}
-.pill{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
-.empty{display:none;color:var(--muted);padding:20px 0}
-footer{border-top:1px solid #252a38;padding:25px 5%;color:var(--muted);font-size:12px;line-height:1.6}
-@media(max-width:600px){header{align-items:flex-start}.search{width:100%}.hero{padding:45px 6%;min-height:360px}nav{order:3;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{height:95px}.card-body{padding:11px}.card h3{font-size:15px}}
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#e50914}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{padding:65px 7%;background:linear-gradient(90deg,#000 15%,#0009),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400') center/cover;min-height:330px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{max-width:500px;line-height:1.6;color:#ddd}
+button,.watch{background:#e50914;color:white;border:0;padding:12px 18px;border-radius:5px;cursor:pointer;text-decoration:none;display:inline-block;font-weight:bold}
+button:hover,.watch:hover{background:#b80710}
+main{padding:25px 5%}
+.search{width:100%;padding:14px;border-radius:5px;border:1px solid #555;background:#222;color:white;font-size:16px;margin-bottom:20px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{background:#333}
+.filters button.active{background:#e50914}
+h2{font-size:22px;margin:25px 0 15px}
+.movies{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px}
+.movie{background:#202020;border-radius:8px;overflow:hidden}
+.movie img{width:100%;height:210px;object-fit:cover;display:block}
+.movie-info{padding:12px}
+.movie h3{font-size:15px;margin:0 0 8px}
+.movie p{font-size:12px;color:#bbb}
+.movie .watch{font-size:12px;padding:9px 12px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.service{background:#222;padding:18px;border-radius:8px}
+.service h3{margin-top:0}
+.service p{color:#bbb;line-height:1.5;font-size:14px}
+footer{text-align:center;background:#080808;padding:25px;color:#aaa;font-size:13px;line-height:1.7}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">FREE<span>FLIX</span> LIBERIA</div>
-  <nav><a href="#free">Free movies</a><a href="#services">Streaming sites</a><a href="#about">About</a></nav>
-  <input id="search" class="search" type="search" placeholder="Search services or genres…" aria-label="Search">
+<div class="logo">FREEFLIX <span>LIBERIA</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#movies">Movies</a>
+<a href="#free">Free Platforms</a>
+</nav>
 </header>
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">Your movie night starts here</div>
-    <h1>Great movies.<br>Free to explore.</h1>
-    <p>Discover free movie collections and legitimate streaming services. Choose a source, check whether it works in Liberia, and start watching on the provider's own website.</p>
-    <a class="btn" href="#services">Explore free services</a>
-    <a class="btn secondary" href="#free">Browse public-domain films</a>
-  </div>
+<section class="hero" id="home">
+<h1>Unlimited Movie Discovery</h1>
+<p>Discover movies, explore genres, and find legal places to watch free films online.</p>
+<a class="watch" href="#movies" style="width:max-content">Explore Movies</a>
 </section>
-<div class="notice"><strong>Important:</strong> FreeFlix Liberia does not host or copy Netflix, Prime Video, or other paid movies. It links to independent services and public-domain collections. Availability, ads, and account requirements vary by country and provider.</div>
 <main>
-  <section id="free">
-    <div class="section-head"><h2>Free movie collections</h2><small>Legitimate sources</small></div>
-    <div class="grid">
-      <article class="card" data-search="internet archive public domain classic silent documentary films">
-        <div class="art">🎞️</div><div class="card-body"><div class="pill">Public-domain collection</div><h3>Internet Archive</h3><p>Explore classic films and other video collections. Check each title's rights and playback details.</p><a href="https://archive.org/details/feature_films" target="_blank" rel="noopener">Browse films ↗</a></div>
-      </article>
-      <article class="card" data-search="youtube free movies official channels action comedy drama">
-        <div class="art">▶️</div><div class="card-body"><div class="pill">Official uploads</div><h3>YouTube Movies & Channels</h3><p>Find movies uploaded by official rights holders and verified channels. Free titles vary.</p><a href="https://www.youtube.com/movies" target="_blank" rel="noopener">Explore YouTube ↗</a></div>
-      </article>
-      <article class="card" data-search="public domain movies classic cinema library congress">
-        <div class="art">🏛️</div><div class="card-body"><div class="pill">Historic films</div><h3>Library of Congress</h3><p>Watch selected historic films and browse the National Screening Room collection.</p><a href="https://www.loc.gov/collections/national-screening-room/" target="_blank" rel="noopener">Watch collection ↗</a></div>
-      </article>
-    </div>
-  </section>
-  <section id="services">
-    <div class="section-head"><h2>Free streaming services</h2><small>Country restrictions may apply</small></div>
-    <div class="grid">
-      <article class="card" data-search="tubi free ad supported movies tv shows availability country">
-        <div class="art">🍿</div><div class="card-body"><div class="pill">Free with ads · region-limited</div><h3>Tubi</h3><p>A free, ad-supported movie and TV service. Check whether service is offered in your location.</p><a href="https://tubitv.com/" target="_blank" rel="noopener">Visit Tubi ↗</a></div>
-      </article>
-      <article class="card" data-search="pluto tv free live television on demand movies region">
-        <div class="art">📺</div><div class="card-body"><div class="pill">Free with ads · region-limited</div><h3>Pluto TV</h3><p>Free live channels and on-demand entertainment in supported countries.</p><a href="https://pluto.tv/" target="_blank" rel="noopener">Visit Pluto TV ↗</a></div>
-      </article>
-      <article class="card" data-search="plex free movies streaming ads country">
-        <div class="art">🎬</div><div class="card-body"><div class="pill">Free with ads · availability varies</div><h3>Plex</h3><p>Offers a free ad-supported movies and TV section in supported regions.</p><a href="https://watch.plex.tv/" target="_blank" rel="noopener">Visit Plex ↗</a></div>
-      </article>
-    </div>
-  </section>
-  <p id="empty" class="empty">No matching services found. Try another search.</p>
-  <section id="about">
-    <div class="section-head"><h2>About FreeFlix Liberia</h2></div>
-    <p style="color:#b9c0ce;line-height:1.7;max-width:760px">FreeFlix Liberia is a movie discovery page, not a streaming host. It sends you to the official provider to watch. Netflix and Amazon Prime Video remain paid services unless they offer a promotion or free content directly. Never enter payment details on an unofficial movie site.</p>
-  </section>
+<h2 id="movies">Discover Movies</h2>
+<input class="search" id="search" type="search" placeholder="Search movies or genres...">
+<div class="filters">
+<button class="active" data-category="All">All</button>
+<button data-category="Drama">Drama</button>
+<button data-category="Comedy">Comedy</button>
+<button data-category="Horror">Horror</button>
+<button data-category="Classic">Classic</button>
+</div>
+<div class="movies" id="movieList"></div>
 </main>
-<footer>© 2026 FreeFlix Liberia · Independent movie discovery website. Not affiliated with Netflix, Amazon, Tubi, Pluto TV, Plex, YouTube, or Internet Archive. External sites have their own terms, ads, and regional availability.</footer>
-<script>
-const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], empty=document.getElementById('empty');
-search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let shown=0;cards.forEach(c=>{const match=(c.innerText+' '+(c.dataset.search||'')).toLowerCase().includes(q);c.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
-</script>
 </body>
 </html>
+<h2 id="free">Free Legal Movie Platforms</h2>
+<div class="services">
+  <p><a href="https://archive.org/details/feature_films" target="_blank">Internet Archive</a> – Free classic movies.</p>
+  <p><a href="https://www.youtube.com/movies" target="_blank">YouTube Movies</a> – Check for free movies.</p>
+  <p><a href="https://www.tubitv.com/" target="_blank">Tubi</a> – Free ad-supported movies where available.</p>
+  <p><a href="https://pluto.tv/" target="_blank">Pluto TV</a> – Free streaming where available.</p>
+</div>
+
+<script>
+const movies = [
+  {title:"The General",genre:"Comedy",year:"1926",url:"https://archive.org/details/TheGeneral1926"},
+  {title:"Night of the Living Dead",genre:"Horror",year:"1968",url:"https://archive.org/details/night_of_the_living_dead"},
+  {title:"The Kid",genre:"Drama",year:"1921",url:"https://archive.org/details/TheKid1921"},
+  {title:"A Trip to the Moon",genre:"Classic",year:"1902",url:"https://archive.org/details/Levoyagedanslalune"}
+];
+
+let category = "All";
+const list = document.getElementById("movieList");
+
+function showMovies() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const filtered = movies.filter(m =>
+    (category === "All" || m.genre === category) &&
+    (m.title.toLowerCase().includes(q) || m.genre.toLowerCase().includes(q))
+  );
+
+  list.innerHTML = "";
+
+  if (!filtered.length) {
+    list.textContent = "No movies found.";
+    return;
+  }
+
+  filtered.forEach(m => {
+    const card = document.createElement("article");
+    card.className = "movie";
+
+    const h = document.createElement("h3");
+    h.textContent = m.title;
+
+    const p = document.createElement("p");
+    p.textContent = m.genre + " • " + m.year;
+
+    const a = document.createElement("a");
+    a.href = m.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Watch / Explore";
+
+    card.append(h, p, a);
+    list.append(card);
+  });
+}
+
+document.getElementById("search").addEventListener("input", showMovies);
+
+document.querySelectorAll(".filters button").forEach(b => {
+  b.addEventListener("click", () => {
+    category = b.dataset.category;
+    document.querySelectorAll(".filters button").forEach(x =>
+      x.classList.remove("active")
+    );
+    b.classList.add("active");
+    showMovies();
+  });
+});
+
+showMovies();
+</script>
