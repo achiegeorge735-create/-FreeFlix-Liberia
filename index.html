@@ -1,42 +1,45 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FreeFlix Liberia</title>
+<title>FreeFlix Liberia | Free Movies</title>
+<meta name="description" content="Discover free movies and legal streaming platforms with FreeFlix Liberia.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#080808;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:#e50914}
+body{margin:0;background:#090d18;color:#fff;font-family:Arial,sans-serif}
+header{background:#111827;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#ff4242}
 .logo span{color:white}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{padding:65px 7%;background:linear-gradient(90deg,#000 15%,#0009),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400') center/cover;min-height:330px;display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:38px;margin:0 0 12px}
-.hero p{max-width:500px;line-height:1.6;color:#ddd}
-button,.watch{background:#e50914;color:white;border:0;padding:12px 18px;border-radius:5px;cursor:pointer;text-decoration:none;display:inline-block;font-weight:bold}
-button:hover,.watch:hover{background:#b80710}
+nav a{color:white;text-decoration:none;margin:0 8px;font-size:14px}
+.hero{padding:55px 6%;background:linear-gradient(110deg,#171c32,#35151d);text-align:center}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{color:#ddd;line-height:1.6}
+.search{width:100%;max-width:550px;padding:15px;border-radius:8px;border:0;margin-top:18px;font-size:16px}
 main{padding:25px 5%}
-.search{width:100%;padding:14px;border-radius:5px;border:1px solid #555;background:#222;color:white;font-size:16px;margin-bottom:20px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
-.filters button{background:#333}
-.filters button.active{background:#e50914}
-h2{font-size:22px;margin:25px 0 15px}
-.movies{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px}
-.movie{background:#202020;border-radius:8px;overflow:hidden}
-.movie img{width:100%;height:210px;object-fit:cover;display:block}
+h2{margin-top:30px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.filters button{background:#20283a;color:white;border:1px solid #39445b;padding:10px 15px;border-radius:20px;cursor:pointer}
+.filters button.active,.filters button:hover{background:#e52d3b;border-color:#e52d3b}
+.movie-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px}
+.movie{background:#151d2d;border-radius:10px;overflow:hidden;transition:.2s}
+.movie:hover{transform:translateY(-4px)}
+.movie img{width:100%;height:220px;object-fit:cover;background:#252d3c}
 .movie-info{padding:12px}
 .movie h3{font-size:15px;margin:0 0 8px}
-.movie p{font-size:12px;color:#bbb}
-.movie .watch{font-size:12px;padding:9px 12px}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.service{background:#222;padding:18px;border-radius:8px}
+.movie p{font-size:12px;color:#bbc4d4}
+.watch{display:block;background:#e52d3b;color:white;text-align:center;padding:10px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:bold}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.service{background:#151d2d;padding:18px;border-radius:9px}
 .service h3{margin-top:0}
-.service p{color:#bbb;line-height:1.5;font-size:14px}
-footer{text-align:center;background:#080808;padding:25px;color:#aaa;font-size:13px;line-height:1.7}
+.service a{color:#ff6868}
+.note{color:#bbc4d4;font-size:13px;line-height:1.6}
+footer{text-align:center;background:#111827;padding:25px;color:#aab3c3;margin-top:35px;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">FREEFLIX <span>LIBERIA</span></div>
 <nav>
@@ -45,91 +48,179 @@ footer{text-align:center;background:#080808;padding:25px;color:#aaa;font-size:13
 <a href="#free">Free Platforms</a>
 </nav>
 </header>
+
 <section class="hero" id="home">
-<h1>Unlimited Movie Discovery</h1>
-<p>Discover movies, explore genres, and find legal places to watch free films online.</p>
-<a class="watch" href="#movies" style="width:max-content">Explore Movies</a>
+<h1>Welcome to FreeFlix Liberia</h1>
+<p>Discover movies, explore classics and find free legal streaming options.</p>
+<input class="search" id="search" type="search" placeholder="Search for a movie...">
 </section>
+
 <main>
-<h2 id="movies">Discover Movies</h2>
-<input class="search" id="search" type="search" placeholder="Search movies or genres...">
+<section id="movies">
+<h2>Explore Movies</h2>
+<p class="note">Choose a category and discover movies you can explore online.</p>
+
 <div class="filters">
 <button class="active" data-category="All">All</button>
-<button data-category="Drama">Drama</button>
 <button data-category="Comedy">Comedy</button>
 <button data-category="Horror">Horror</button>
+<button data-category="Drama">Drama</button>
 <button data-category="Classic">Classic</button>
 </div>
-<div class="movies" id="movieList"></div>
-</main>
-</body>
-</html>
-<h2 id="free">Free Legal Movie Platforms</h2>
+
+<div class="movie-grid" id="movieList"></div>
+</section>
+
+<section id="free">
+<h2>Free Legal Movie Platforms</h2>
+<p class="note">These services offer free movies or free viewing options. Availability depends on your country.</p>
+
 <div class="services">
-  <p><a href="https://archive.org/details/feature_films" target="_blank">Internet Archive</a> – Free classic movies.</p>
-  <p><a href="https://www.youtube.com/movies" target="_blank">YouTube Movies</a> – Check for free movies.</p>
-  <p><a href="https://www.tubitv.com/" target="_blank">Tubi</a> – Free ad-supported movies where available.</p>
-  <p><a href="https://pluto.tv/" target="_blank">Pluto TV</a> – Free streaming where available.</p>
+<div class="service">
+<h3>Internet Archive</h3>
+<p>Explore films and public-domain classics.</p>
+<a href="https://archive.org/details/feature_films" target="_blank" rel="noopener">Explore movies →</a>
 </div>
+<div class="service">
+<h3>YouTube</h3>
+<p>Find movies legally uploaded by their owners.</p>
+<a href="https://www.youtube.com/movies" target="_blank" rel="noopener">Explore movies →</a>
+</div>
+<div class="service">
+<h3>Tubi</h3>
+<p>Free ad-supported movies in supported regions.</p>
+<a href="https://tubitv.com/" target="_blank" rel="noopener">Visit Tubi →</a>
+</div>
+<div class="service">
+<h3>Pluto TV</h3>
+<p>Free movies and live channels where available.</p>
+<a href="https://pluto.tv/" target="_blank" rel="noopener">Visit Pluto TV →</a>
+</div>
+<div class="service">
+<h3>Plex</h3>
+<p>Explore its free, ad-supported streaming selection.</p>
+<a href="https://watch.plex.tv/" target="_blank" rel="noopener">Visit Plex →</a>
+</div>
+<div class="service">
+<h3>Library of Congress</h3>
+<p>Discover historic films and moving images.</p>
+<a href="https://www.loc.gov/film-and-videos/" target="_blank" rel="noopener">Explore films →</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<p>© 2026 FreeFlix Liberia. Discover movies legally.</p>
+<p>We do not host movies or provide access to paid subscriptions for free.</p>
+</footer>
 
 <script>
 const movies = [
-  {title:"The General",genre:"Comedy",year:"1926",url:"https://archive.org/details/TheGeneral1926"},
-  {title:"Night of the Living Dead",genre:"Horror",year:"1968",url:"https://archive.org/details/night_of_the_living_dead"},
-  {title:"The Kid",genre:"Drama",year:"1921",url:"https://archive.org/details/TheKid1921"},
-  {title:"A Trip to the Moon",genre:"Classic",year:"1902",url:"https://archive.org/details/Levoyagedanslalune"}
+{
+title:"The General",
+genre:"Comedy",
+year:"1926",
+image:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500",
+url:"https://archive.org/details/TheGeneral1926"
+},
+{
+title:"Night of the Living Dead",
+genre:"Horror",
+year:"1968",
+image:"https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=500",
+url:"https://archive.org/details/night_of_the_living_dead"
+},
+{
+title:"The Kid",
+genre:"Drama",
+year:"1921",
+image:"https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500",
+url:"https://archive.org/details/TheKid1921"
+},
+{
+title:"A Trip to the Moon",
+genre:"Classic",
+year:"1902",
+image:"https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500",
+url:"https://archive.org/details/Levoyagedanslalune"
+},
+{
+title:"His Girl Friday",
+genre:"Comedy",
+year:"1940",
+image:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500",
+url:"https://archive.org/details/his-girl-friday-1940"
+},
+{
+title:"The Cabinet of Dr. Caligari",
+genre:"Horror",
+year:"1920",
+image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500",
+url:"https://archive.org/details/TheCabinetOfDrCaligari"
+}
 ];
 
-let category = "All";
-const list = document.getElementById("movieList");
+let category="All";
+const list=document.getElementById("movieList");
+const search=document.getElementById("search");
 
-function showMovies() {
-  const q = document.getElementById("search").value.toLowerCase();
-  const filtered = movies.filter(m =>
-    (category === "All" || m.genre === category) &&
-    (m.title.toLowerCase().includes(q) || m.genre.toLowerCase().includes(q))
-  );
+function showMovies(){
+const q=search.value.toLowerCase();
+const filtered=movies.filter(m=>
+(category==="All"||m.genre===category)&&
+(m.title.toLowerCase().includes(q)||m.genre.toLowerCase().includes(q))
+);
+list.innerHTML="";
 
-  list.innerHTML = "";
-
-  if (!filtered.length) {
-    list.textContent = "No movies found.";
-    return;
-  }
-
-  filtered.forEach(m => {
-    const card = document.createElement("article");
-    card.className = "movie";
-
-    const h = document.createElement("h3");
-    h.textContent = m.title;
-
-    const p = document.createElement("p");
-    p.textContent = m.genre + " • " + m.year;
-
-    const a = document.createElement("a");
-    a.href = m.url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = "Watch / Explore";
-
-    card.append(h, p, a);
-    list.append(card);
-  });
+if(filtered.length===0){
+list.innerHTML="<p>No movies found. Try another search.</p>";
+return;
 }
 
-document.getElementById("search").addEventListener("input", showMovies);
+filtered.forEach(m=>{
+const card=document.createElement("article");
+card.className="movie";
 
-document.querySelectorAll(".filters button").forEach(b => {
-  b.addEventListener("click", () => {
-    category = b.dataset.category;
-    document.querySelectorAll(".filters button").forEach(x =>
-      x.classList.remove("active")
-    );
-    b.classList.add("active");
-    showMovies();
-  });
+const img=document.createElement("img");
+img.src=m.image;
+img.alt=m.title+" movie artwork";
+img.loading="lazy";
+
+const info=document.createElement("div");
+info.className="movie-info";
+
+const title=document.createElement("h3");
+title.textContent=m.title;
+
+const details=document.createElement("p");
+details.textContent=m.genre+" • "+m.year;
+
+const link=document.createElement("a");
+link.className="watch";
+link.href=m.url;
+link.target="_blank";
+link.rel="noopener";
+link.textContent="Watch / Explore";
+
+info.append(title,details,link);
+card.append(img,info);
+list.append(card);
+});
+}
+
+search.addEventListener("input",showMovies);
+
+document.querySelectorAll(".filters button").forEach(button=>{
+button.addEventListener("click",()=>{
+category=button.dataset.category;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+showMovies();
+});
 });
 
 showMovies();
 </script>
+</body>
+</html>
