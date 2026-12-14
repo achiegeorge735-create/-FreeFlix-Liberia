@@ -3,198 +3,147 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FreeFlix Liberia | Free Movies & Series</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeFlix Liberia - Free Movies</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#080808;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{background:#080808;padding:20px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
 .logo{font-size:25px;font-weight:bold;color:#e50914}
 .logo span{color:white}
-.hero{padding:35px 5%;background:linear-gradient(90deg,#270000,#111);text-align:center}
-.hero h1{font-size:34px;margin:10px 0}
-.hero p{color:#ddd}
-input{width:90%;max-width:500px;padding:14px;border:0;border-radius:5px;font-size:16px}
-.categories{display:flex;gap:9px;flex-wrap:wrap;padding:20px 5%}
-.categories button{background:#292929;color:white;border:0;padding:10px 15px;border-radius:5px;cursor:pointer}
-.categories button.active,.categories button:hover{background:#e50914}
-.section{padding:10px 5% 30px}
-.section h2{border-left:4px solid #e50914;padding-left:12px}
-.player{background:#050505;padding:15px 5%;text-align:center}
-.player iframe{width:100%;max-width:900px;aspect-ratio:16/9;border:0;border-radius:8px;background:#222}
-#nowPlaying{color:#ddd;margin:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:18px}
-.card{background:#1c1c1c;border-radius:8px;overflow:hidden}
-.poster{height:190px;background:linear-gradient(135deg,#570000,#222);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:21px;font-weight:bold;color:#fff}
-.cardInfo{padding:13px}
-.cardInfo h3{margin:3px 0 8px;font-size:17px}
-.cardInfo p{font-size:13px;color:#bbb;min-height:32px}
-.cardInfo button{width:100%;background:#e50914;color:white;border:0;padding:11px;border-radius:4px;font-weight:bold;cursor:pointer}
-.tag{font-size:11px;color:#ff7777}
-.credits{padding:25px 5%;background:#181818;color:#ccc;font-size:13px;line-height:1.7}
-footer{text-align:center;padding:22px;background:#080808;color:#999;font-size:13px}
-a{color:#ff7777}
+.hero{text-align:center;padding:35px 5%;background:linear-gradient(110deg,#490000,#111)}
+.hero h1{font-size:32px}
+input{width:95%;max-width:550px;padding:14px;border:0;border-radius:5px;font-size:16px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;padding:20px 5%}
+.categories button{background:#292929;color:white;border:0;padding:11px 14px;border-radius:5px}
+.categories button.active{background:#e50914}
+.status{padding:0 5%;color:#ccc;font-size:14px}
+.player{padding:20px 5%;background:#050505;text-align:center}
+.player iframe{width:100%;max-width:900px;aspect-ratio:16/9;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px;padding:15px 5% 30px}
+.card{background:#202020;border-radius:7px;overflow:hidden}
+.poster{height:180px;background:linear-gradient(135deg,#650000,#222);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:18px;font-weight:bold}
+.info{padding:12px}
+.info h3{font-size:15px}
+.info p{color:#bbb;font-size:12px}
+.info button{width:100%;background:#e50914;color:white;border:0;padding:11px;border-radius:4px}
+footer{background:#080808;text-align:center;padding:22px;color:#aaa}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">FREEFLIX <span>LIBERIA</span></div>
- <div>Free Movies • Free Series</div>
+<div class="logo">FREEFLIX <span>LIBERIA</span></div>
+<div>Free Movies & Series</div>
 </header>
 
 <section class="hero">
- <h1>Welcome to FreeFlix Liberia</h1>
- <p>Discover and watch freely shared movies and animated series.</p>
- <input id="search" type="search" placeholder="Search movies or episodes..." oninput="showMovies()">
+<h1>Watch Free Movies</h1>
+<p>Discover classic films and entertainment.</p>
+<input id="search" placeholder="Search movies..." type="search">
 </section>
 
-<section class="player" id="watch">
- <h2>Now Playing</h2>
- <div id="nowPlaying">Choose a movie or episode below to start watching.</div>
- <iframe id="videoPlayer"
- src="https://www.youtube.com/embed/R6MlUcmOul8"
- title="FreeFlix Liberia video player"
- allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
- allowfullscreen>
- </iframe>
- <p style="color:#aaa;font-size:12px">Videos are played through their original YouTube player.</p>
-</section>
-
-<div class="categories" id="categories">
- <button class="active" onclick="setCategory('All',this)">All</button>
- <button onclick="setCategory('Action',this)">Action</button>
- <button onclick="setCategory('Series',this)">Series</button>
- <button onclick="setCategory('Animation',this)">Animation</button>
- <button onclick="setCategory('Comedy',this)">Comedy</button>
- <button onclick="setCategory('Sci-Fi',this)">Sci-Fi</button>
+<div class="categories">
+<button class="active" data-cat="All">All</button>
+<button data-cat="Action">Action</button>
+<button data-cat="Comedy">Comedy</button>
+<button data-cat="Horror">Horror</button>
+<button data-cat="Drama">Drama</button>
+<button data-cat="Animation">Animation</button>
+<button data-cat="Sci-Fi">Sci-Fi</button>
+<button data-cat="Series">Series</button>
 </div>
 
-<section class="section">
- <h2 id="catalogTitle">Movies & Series</h2>
- <div class="grid" id="movieGrid"></div>
+<div class="status" id="status">Loading movie catalogue...</div>
+
+<section class="player" id="watch">
+<h2>Now Playing</h2>
+<p id="nowPlaying">Choose a movie below.</p>
+<iframe id="player" title="Movie player" allowfullscreen allow="autoplay; fullscreen"></iframe>
+<p style="color:#aaa;font-size:12px">Videos are provided by the Internet Archive.</p>
 </section>
 
-<section class="credits">
- <h3>About FreeFlix Liberia</h3>
- FreeFlix Liberia is a free movie discovery website. Videos are streamed from their original publishers. Availability depends on the video provider and your internet connection.
- <h3>Movie Credits and Licences</h3>
- <p><strong>Tears of Steel:</strong> Blender Foundation. Creative Commons Attribution 3.0.
- <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">Licence</a>.</p>
- <p><strong>Sintel:</strong> Blender Foundation. Creative Commons Attribution 3.0.
- <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">Licence</a>.</p>
- <p><strong>Big Buck Bunny:</strong> Blender Foundation. Creative Commons Attribution 3.0.
- <a href="https://peach.blender.org/about/" target="_blank">Credits and licence</a>.</p>
- <p><strong>Caminandes episodes:</strong> Blender Foundation and the Caminandes creators. See the
- <a href="https://caminandes.com/" target="_blank">official series website</a> for episodes and information.</p>
- <p>FreeFlix Liberia is an independent website and is not affiliated with Netflix, Amazon Prime or Blender Foundation.</p>
-</section>
+<h2 style="padding-left:5%" id="heading">Movies</h2>
+<div class="grid" id="grid"></div>
 
 <footer>
- © 2026 FreeFlix Liberia. Free entertainment, responsibly shared.
+<p>© 2026 FreeFlix Liberia</p>
+<p>Independent movie discovery website. Rights and availability vary by title and country.</p>
 </footer>
 
 <script>
-const movies = [
- {
-  title:"Tears of Steel",
-  year:"2012",
-  category:"Action",
-  description:"A science-fiction story about robots and the future.",
-  video:"R6MlUcmOul8"
- },
- {
-  title:"Sintel",
-  year:"2010",
-  category:"Animation",
-  description:"A fantasy adventure about a girl searching for a dragon.",
-  video:"eRsGyueVLvQ"
- },
- {
-  title:"Big Buck Bunny",
-  year:"2008",
-  category:"Comedy",
-  description:"A funny animated adventure with a giant rabbit.",
-  video:"YE7VzlLtp-4"
- },
- {
-  title:"Caminandes Episode 1: Llama Drama",
-  year:"2013",
-  category:"Series",
-  description:"Episode 1 of the animated Caminandes series.",
-  video:"JOhiWY7XmoY"
- },
- {
-  title:"Caminandes Episode 2: Gran Dillama",
-  year:"2013",
-  category:"Series",
-  description:"Episode 2 of the animated Caminandes series.",
-  video:"Z4C82eyhwgU"
- },
- {
-  title:"Caminandes Episode 3: Llamigos",
-  year:"2016",
-  category:"Series",
-  description:"Episode 3 of the animated Caminandes series.",
-  video:"SkVqJ1SGeL0"
- }
-];
+let movies=[];
+let category="All";
 
-let currentCategory = "All";
-
-function setCategory(category,button){
- currentCategory=category;
- document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- showMovies();
+function classify(movie){
+let text=(movie.title+" "+(movie.description||"")+" "+(movie.subject||"")).toLowerCase();
+if(/animation|cartoon|animated/.test(text))return "Animation";
+if(/horror|vampire|monster|ghost/.test(text))return "Horror";
+if(/science fiction|sci-fi|space|alien|robot/.test(text))return "Sci-Fi";
+if(/action|adventure|western|war|battle|crime/.test(text))return "Action";
+if(/comedy|funny/.test(text))return "Comedy";
+if(/series|television|episode|serial/.test(text))return "Series";
+return "Drama";
 }
 
-function playMovie(video,title){
- document.getElementById("videoPlayer").src=
- "https://www.youtube.com/embed/"+video+"?autoplay=1";
- document.getElementById("nowPlaying").textContent="Now playing: "+title;
- document.getElementById("watch").scrollIntoView({behavior:"smooth"});
+function render(){
+let search=document.getElementById("search").value.toLowerCase();
+let grid=document.getElementById("grid");
+grid.innerHTML="";
+let results=movies.filter(m=>(category==="All"||m.category===category)&&m.title.toLowerCase().includes(search));
+document.getElementById("heading").textContent=category+" ("+results.length+")";
+if(!results.length){grid.textContent="No matching movies found.";return;}
+results.forEach(m=>{
+let card=document.createElement("div");
+card.className="card";
+let poster=document.createElement("div");
+poster.className="poster";
+poster.textContent=m.title;
+let info=document.createElement("div");
+info.className="info";
+let h=document.createElement("h3");
+h.textContent=m.title;
+let p=document.createElement("p");
+p.textContent=m.year||"Classic film";
+let b=document.createElement("button");
+b.textContent="WATCH NOW";
+b.onclick=()=>play(m);
+info.append(h,p,b);
+card.append(poster,info);
+grid.append(card);
+});
 }
 
-function showMovies(){
- const search=document.getElementById("search").value.toLowerCase();
- const grid=document.getElementById("movieGrid");
- grid.innerHTML="";
-
- const filtered=movies.filter(movie=>{
-  const categoryMatch=currentCategory==="All" || movie.category===currentCategory;
-  const searchMatch=movie.title.toLowerCase().includes(search) ||
-  movie.description.toLowerCase().includes(search);
-  return categoryMatch && searchMatch;
- });
-
- document.getElementById("catalogTitle").textContent=
- currentCategory==="All"?"Movies & Series":currentCategory;
-
- if(filtered.length===0){
-  grid.innerHTML="<p>No movies or episodes found. Try another search.</p>";
-  return;
- }
-
- filtered.forEach(movie=>{
-  const card=document.createElement("div");
-  card.className="card";
-  card.innerHTML=`
-   <div class="poster">${movie.title}</div>
-   <div class="cardInfo">
-    <div class="tag">${movie.category} • ${movie.year}</div>
-    <h3>${movie.title}</h3>
-    <p>${movie.description}</p>
-    <button type="button">WATCH NOW</button>
-   </div>`;
-  card.querySelector("button").addEventListener("click",()=>{
-   playMovie(movie.video,movie.title);
-  });
-  grid.appendChild(card);
- });
+function play(m){
+document.getElementById("nowPlaying").textContent="Now playing: "+m.title;
+document.getElementById("player").src="https://archive.org/embed/"+encodeURIComponent(m.identifier);
+document.getElementById("watch").scrollIntoView({behavior:"smooth"});
 }
 
-showMovies();
+async function loadMovies(){
+try{
+let query="mediatype:movies AND licenseurl:*publicdomain*";
+let url="https://archive.org/advancedsearch.php?q="+encodeURIComponent(query)+"&fl[]=identifier&fl[]=title&fl[]=year&fl[]=description&fl[]=subject&fl[]=licenseurl&rows=100&output=json&sort[]=downloads+desc";
+let response=await fetch(url);
+if(!response.ok)throw Error("Catalogue unavailable");
+let data=await response.json();
+movies=(data.response.docs||[]).filter(x=>x.identifier&&x.title).map(x=>({...x,category:classify(x)}));
+document.getElementById("status").textContent="Loaded "+movies.length+" titles. Select a category to browse.";
+render();
+if(!movies.length)throw Error("No titles found");
+}catch(error){
+document.getElementById("status").textContent="Could not load the catalogue. Please try again later.";
+}
+}
+
+document.getElementById("search").addEventListener("input",render);
+document.querySelectorAll(".categories button").forEach(button=>{
+button.addEventListener("click",()=>{
+category=button.dataset.cat;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("active",b===button));
+render();
+});
+});
+loadMovies();
 </script>
 </body>
 </html>
