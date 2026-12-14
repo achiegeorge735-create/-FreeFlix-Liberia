@@ -3,30 +3,31 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FreeFlix Liberia</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#e50914;padding:20px;text-align:center;font-size:26px;font-weight:bold}
-.hero{padding:25px 15px;text-align:center;background:#222}
-.hero h1{margin:5px 0 12px}
-input{width:90%;max-width:500px;padding:13px;border:0;border-radius:5px;font-size:16px}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:15px}
-.categories button{background:#333;color:white;border:0;border-radius:20px;padding:10px 15px;white-space:nowrap}
+header{background:#e50914;padding:20px;text-align:center;font-size:25px;font-weight:bold}
+.hero{text-align:center;padding:25px 12px;background:#222}
+.hero h1{margin:5px}
+input{width:95%;max-width:500px;padding:13px;border:0;border-radius:5px;font-size:16px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:14px}
+.categories button{background:#333;color:white;border:0;padding:10px 14px;border-radius:20px;white-space:nowrap}
 .categories button.active{background:#e50914}
 #status{padding:5px 15px;color:#ccc}
-#movies{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;padding:15px}
+#movies{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;padding:14px}
 .card{background:#202020;border-radius:7px;overflow:hidden}
-.poster{height:120px;background:#333;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:10px;font-size:13px}
+.poster{height:190px;background:#333;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#aaa;font-size:12px;text-align:center}
+.poster img{width:100%;height:100%;object-fit:cover}
 .info{padding:10px}
-.info h3{font-size:15px;margin:0 0 6px}
+.info h3{font-size:14px;margin:0 0 7px}
 .info p{font-size:12px;color:#bbb;margin:0 0 10px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.actions button,.actions a{display:block;width:100%;text-align:center;text-decoration:none;background:#e50914;color:white;border:0;padding:10px 3px;border-radius:4px;font-size:11px;font-weight:bold}
+.actions button,.actions a{display:block;text-align:center;text-decoration:none;background:#e50914;color:white;border:0;padding:10px 3px;border-radius:4px;font-size:11px;font-weight:bold}
 .actions a{background:#287a42}
 #player{padding:15px}
-#player iframe{width:100%;height:230px;border:0;background:#000}
+#player iframe{width:100%;height:240px;border:0;background:#000}
 footer{text-align:center;color:#aaa;padding:25px;font-size:12px}
 </style>
 </head>
@@ -37,7 +38,7 @@ footer{text-align:center;color:#aaa;padding:25px;font-size:12px}
 <section class="hero">
 <h1>Watch Free Movies</h1>
 <p>Discover movies and series available online.</p>
-<input id="search" type="search" placeholder="Search movies..." />
+<input id="search" type="search" placeholder="Search movies...">
 </section>
 
 <nav class="categories" id="categories">
@@ -51,7 +52,7 @@ footer{text-align:center;color:#aaa;padding:25px;font-size:12px}
 <button data-category="Series">Series</button>
 </nav>
 
-<div id="status">Loading available movies...</div>
+<div id="status">Loading movies...</div>
 <section id="movies"></section>
 
 <section id="player">
@@ -60,9 +61,8 @@ footer{text-align:center;color:#aaa;padding:25px;font-size:12px}
 </section>
 
 <footer>
-FreeFlix Liberia helps visitors discover videos hosted by Internet Archive.
-Availability and download permissions depend on each item's rights and files.
-Only download or share content you are legally permitted to use.
+FreeFlix Liberia displays videos hosted by Internet Archive.
+Availability and download permissions depend on each item.
 </footer>
 
 <script>
@@ -95,11 +95,10 @@ function play(m){
 function render(){
  const term=searchBox.value.toLowerCase().trim();
  moviesBox.innerHTML="";
- const filtered=movies.filter(m=>{
-  const matchesText=(m.title||"").toLowerCase().includes(term);
-  const matchesCategory=category==="All"||classify(m)===category;
-  return matchesText&&matchesCategory;
- });
+ const filtered=movies.filter(m=>
+  (m.title||"").toLowerCase().includes(term)&&
+  (category==="All"||classify(m)===category)
+ );
 
  statusBox.textContent=filtered.length+" movies found";
 
@@ -109,7 +108,18 @@ function render(){
 
   const poster=document.createElement("div");
   poster.className="poster";
-  poster.textContent="FREEFLIX LIBERIA";
+  poster.textContent="Loading poster...";
+
+  const image=document.createElement("img");
+  image.src="https://archive.org/services/img/"+encodeURIComponent(m.identifier);
+  image.alt=m.title||"Movie poster";
+  image.loading="lazy";
+  image.onerror=()=>{
+   image.remove();
+   poster.textContent="Poster unavailable";
+  };
+  image.onload=()=>{poster.textContent="";};
+  poster.appendChild(image);
 
   const info=document.createElement("div");
   info.className="info";
@@ -132,7 +142,6 @@ function render(){
   download.href="https://archive.org/download/"+encodeURIComponent(m.identifier);
   download.target="_blank";
   download.rel="noopener noreferrer";
-  download.title="Open available download files";
 
   actions.append(watch,download);
   info.append(title,year,actions);
@@ -156,13 +165,13 @@ async function loadMovies(){
   const query='mediatype:movies AND licenseurl:*publicdomain*';
   const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=description&fl[]=subject&rows=100&sort[]=downloads+desc&output=json';
   const response=await fetch(url);
-  if(!response.ok)throw new Error("Could not load movies");
+  if(!response.ok)throw new Error("Loading failed");
   const data=await response.json();
   movies=data.response.docs||[];
   render();
-  if(!movies.length)statusBox.textContent="No matching movies were returned. Please try again later.";
+  if(!movies.length)statusBox.textContent="No movies found. Please try again later.";
  }catch(error){
-  statusBox.textContent="Movies could not load. Please check your internet connection and refresh.";
+  statusBox.textContent="Movies could not load. Check your internet connection and refresh.";
  }
 }
 
